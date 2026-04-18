@@ -1,0 +1,24 @@
+{
+  "manifest_version": 3,
+  "name": "Zyke Reader",
+  "version": "0.1.0",
+  "description": "Read Zyke posts with a beautiful, theme-matched reader widget",
+  "permissions": ["activeTab", "scripting", "storage"],
+  "host_permissions": [
+    "https://zyke.social/*",
+    "http://localhost:3000/*"
+  ],
+  "content_scripts": [
+    {
+      "matches": ["https://zyke.social/*"],
+      "js": ["src/content.js"],
+      "run_at": "document_end"
+    }
+  ],
+  "icons": {
+    "16": "assets/icons/zyke.png"
+  },
+  "action": {
+    "default_title": "Zyke Reader"
+  }
+}

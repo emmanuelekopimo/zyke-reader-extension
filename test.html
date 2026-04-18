@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Zyke Reader - Local Test</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background-color: #0f1011;
+      color: #e3e5e7;
+      font-family: system-ui, -apple-system, "Inter", Roboto, "Helvetica Neue",
+        "Noto Sans", "Liberation Sans", Arial, sans-serif;
+      padding: 20px;
+    }
+
+    .container {
+      max-width: 800px;
+      margin: 0 auto;
+    }
+
+    .post_full {
+      background-color: #1a1b1d;
+      border: 1px solid #2a2d31;
+      padding: 20px;
+      margin-bottom: 20px;
+    }
+
+    h1 {
+      font-size: 24px;
+      margin-bottom: 10px;
+      color: #2bb4f1;
+    }
+
+    .post_body {
+      font-size: 16px;
+      line-height: 1.6;
+      color: #e3e5e7;
+      margin-top: 20px;
+    }
+
+    .post-meta {
+      font-size: 12px;
+      color: #888;
+      margin-top: 15px;
+      padding-top: 15px;
+      border-top: 1px solid #2a2d31;
+    }
+
+    .author {
+      color: #2bb4f1;
+    }
+
+    .status-box {
+      background-color: #191a1c;
+      border: 1px solid #3e5561;
+      padding: 15px;
+      margin-top: 20px;
+      border-radius: 4px;
+      font-size: 14px;
+    }
+
+    .status-box h3 {
+      margin-bottom: 10px;
+      color: #2bb4f1;
+    }
+
+    .console-output {
+      background-color: #0a0b0c;
+      padding: 10px;
+      margin-top: 10px;
+      font-family: "Courier New", monospace;
+      font-size: 12px;
+      max-height: 200px;
+      overflow-y: auto;
+      border-radius: 2px;
+    }
+
+    .console-log {
+      color: #7fdbca;
+      margin: 2px 0;
+    }
+
+    .console-error {
+      color: #ff6b6b;
+    }
+
+    .console-info {
+      color: #74c7ec;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="post_full">
+      <h1>Testing the Zyke Reader Audio Generation</h1>
+      <div class="post_body">
+        <p>
+          Welcome to the Zyke Reader test page! This is a sample post to test
+          the new audio generation functionality. The widget should appear in
+          the bottom-right corner of the screen.
+        </p>
+        <p style="margin-top: 15px;">
+          The new generate button will load audio from the backend TTS service
+          and play it automatically when done. You can control playback speed,
+          volume, and seek through the audio using the compact player controls.
+        </p>
+        <p style="margin-top: 15px;">
+          Try clicking the "Generate Audio" button to see the widget in action!
+        </p>
+      </div>
+      <div class="post-meta">
+        <span class="author">by Test Author</span> in
+        <a href="#" style="color: #2bb4f1; text-decoration: none;">z/testing</a>
+        • <time datetime="2024-04-18T10:00:00Z">2 hours ago</time>
+      </div>
+    </div>
+
+    <div class="status-box">
+      <h3>📊 Testing Status</h3>
+      <p>
+        The extension content script should have loaded. Check the console below
+        for initialization messages.
+      </p>
+      <div class="console-output" id="console-output">
+        <div class="console-info">Waiting for console output...</div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Capture console logs for display
+    const consoleOutput = document.getElementById("console-output");
+    const originalLog = console.log;
+    const originalError = console.error;
+    const originalInfo = console.info;
+
+    function addConsoleEntry(message, type = "log") {
+      const entry = document.createElement("div");
+      entry.className = `console-${type}`;
+      entry.textContent = message;
+      consoleOutput.appendChild(entry);
+      consoleOutput.scrollTop = consoleOutput.scrollHeight;
+    }
+
+    console.log = function (...args) {
+      originalLog(...args);
+      addConsoleEntry(args.join(" "), "log");
+    };
+
+    console.error = function (...args) {
+      originalError(...args);
+      addConsoleEntry(args.join(" "), "error");
+    };
+
+    console.info = function (...args) {
+      originalInfo(...args);
+      addConsoleEntry(args.join(" "), "info");
+    };
+
+    // Load content script
+    const script = document.createElement("script");
+    script.src = "./src/content.js";
+    document.body.appendChild(script);
+  </script>
+</body>
+</html>
